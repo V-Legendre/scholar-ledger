@@ -1,0 +1,35 @@
+<title>Pourquoi les sauvegardes dépassent-elles leur fenêtre ?</title>
+<p class="kicker caps">investigation · simulation · données fictives</p>
+<h1>Faut-il ajouter un <em>second serveur</em> de sauvegarde ?</h1>
+<p class="lead">Avant d’acheter un serveur, testons une sauvegarde de 600 Go sans export comptable. Les quatre sauvegardes qui dépassent la limite de deux heures coïncident avec cet export. Mais ce sont aussi les quatre plus volumineuses.</p>
+
+<h2><span>I.</span>Deux explications restent possibles</h2>
+<div class="annotated">
+<p>Du 1ᵉʳ au 8 juin, la sauvegarde démarre chaque nuit à minuit. Les nuits d’export, elle traite 50 % de données en plus. À débit inchangé, elle prendrait 120 minutes. Elle en prend 150.<sup>1</sup></p>
+<aside><span>1.</span>La limite de 120 minutes correspond au démarrage du traitement suivant, à 2 h UTC.</aside>
+</div>
+<table>
+<caption>Les huit exécutions, regroupées par activité simultanée</caption>
+<thead><tr><th scope="col">Export</th><th scope="col">Nuits</th><th scope="col">Go/nuit</th><th scope="col">Min/nuit</th><th scope="col">Go/min</th></tr></thead>
+<tbody>
+<tr><th scope="row">Non</th><td>4</td><td>400</td><td>80</td><td>5</td></tr>
+<tr><th scope="row">Oui</th><td>4</td><td>600</td><td>150</td><td>4</td></tr>
+</tbody>
+</table>
+<p>Les trente minutes supplémentaires pourraient venir d’une concurrence pour le disque. Elles pourraient aussi tenir à la taille de la sauvegarde elle-même, si le débit baisse au-delà de 400 Go. Aucune nuit ne permet de comparer les deux situations à volume égal.</p>
+<details>
+<summary>Vérifier les durées et le calcul</summary>
+<p>Journal simulé de l’ordonnanceur, juin 2026, UTC. Une ligne par sauvegarde, aucun échec ni exclusion. L’export, lorsqu’il a lieu, démarre à minuit et dure une heure.</p>
+<pre>Jour  Export  Go   Début  Fin
+  01    non   400  00:00  01:20
+  02    oui   600  00:00  02:30
+  03    non   400  00:00  01:20
+  04    oui   600  00:00  02:30
+  05    non   400  00:00  01:20
+  06    oui   600  00:00  02:30
+  07    non   400  00:00  01:20
+  08    oui   600  00:00  02:30</pre>
+<p>Débit sans export : 400 ÷ 80 = 5 Go/min. À ce débit, 600 ÷ 5 = 120 min. Écart observé : 150 − 120 = 30 min.</p>
+</details>
+<h2><span>II.</span>Le test qui départagera les hypothèses</h2>
+<p>Rejouer la sauvegarde du même instantané de 600 Go avec puis sans export, sur le même serveur. Inverser l’ordre au second essai pour repérer un effet de cache. Si le décalage suffit à respecter les deux heures, vérifier aussi que l’export finit à temps. Sinon, mesurer où la sauvegarde attend avant de choisir le matériel.</p>

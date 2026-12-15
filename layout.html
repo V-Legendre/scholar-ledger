@@ -1,17 +1,22 @@
 <!doctype html>
 <html lang="fr">
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{title}}</title>
 <style>
+{{fonts}}
 {{style}}
 </style>
-<header><b>merlin</b><span>carnets de recherche · SRE</span>
-<fieldset aria-label="Thème de lecture"><input type="radio" name="theme" id="day"><label for="day">Ivoire</label> · <input type="radio" name="theme" id="night"><label for="night">Graphite</label> · <input type="radio" name="theme" id="auto" checked><label for="auto">Auto</label></fieldset></header>
+<fieldset aria-label="Thème de lecture"><input type="radio" name="theme" id="day" checked><label for="day">Ivoire</label> · <input type="radio" name="theme" id="night"><label for="night">Graphite</label> · <input type="radio" name="theme" id="auto"><label for="auto">Auto</label></fieldset>
+<article class="sheet">
+<header><b>Scholar Ledger</b><span>cahiers de recherche · SRE</span></header>
 <svg width="0" height="0" style="position:absolute;width:0" aria-hidden="true"><defs>
 {{symbols}}
 </defs></svg>
 <main>
 {{article}}
 </main>
+<footer class="imprint"><span class="caps">Scholar Ledger</span><i>{{title}}</i></footer>
+</article>
 </html>

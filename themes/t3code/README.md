@@ -18,7 +18,7 @@ Les 61 rôles et 14 styles de syntaxe par mode ont été vérifiés après lectu
 
 | Mode | Texte sur fond principal | Minimum sur 27 paires d’interface | Minimum syntaxe sur fond de code |
 |---|---:|---:|---:|
-| Ivoire | 14,73:1 | 5,96:1 | 6,02:1 |
-| Graphite | 12,77:1 | 5,86:1 | 7,76:1 |
+| Ivoire | 13,17:1 | 6,17:1 | 5,67:1 |
+| Graphite | 12,28:1 | 6,54:1 | 8,13:1 |
 
 Le thème règle le fond, le texte, le curseur, la sélection et la barre de défilement du terminal. Les couleurs ANSI, les ajouts/suppressions des diffs et les indicateurs de succès n’ont pas de rôle dédié dans ce format. Les contrastes calculés ne couvrent pas les superpositions ni ces couleurs. Aucun contrôle visuel en client : à l’import, vérifier dans chaque mode un diff avec ajouts et suppressions, une sélection dans le terminal et les alertes.
