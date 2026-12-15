@@ -1,0 +1,41 @@
+html{color-scheme:light dark;--paper:light-dark(#faf7ed,#201f1d);--ink:light-dark(#26221e,#e9e2d3);--red:light-dark(#812638,#e69b91);--soft:light-dark(#514b42,#c0b7a7);--rule:light-dark(#afa798,#72695d);background:var(--paper);color:var(--ink)}
+html:has(#day:checked){color-scheme:light}
+html:has(#night:checked){color-scheme:dark}
+body{width:88%;max-width:800px;margin:22px auto;font:14.5px/1.53 Charter,"Bitstream Charter",Georgia,serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid;padding-bottom:8px;font-size:13px}
+header,.caps{font-variant:small-caps;letter-spacing:.105em}
+header b{font-size:17px;font-weight:400;letter-spacing:.14em}
+fieldset{border:0;padding:0;margin:0;font:normal 13px Charter,Georgia,serif;letter-spacing:0}
+input{position:absolute;opacity:0;width:1px}
+label{cursor:pointer;padding:5px 3px}
+input:focus-visible+label{outline:1px dotted}
+input:checked+label{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+main{width:68%}
+h1,h2,p,figure{margin:0}
+.kicker{margin:24px 0 8px;font-size:13px}
+em,.kicker,sup,aside span,figcaption span,h2 span,.accent{color:var(--red)}
+h1{font-size:clamp(26px,4.8vw,35px);font-weight:400;line-height:1.08;letter-spacing:-.037em;text-wrap:balance;margin-bottom:15px}
+.lead{font-size:1.15em;line-height:1.42}
+sup{font-size:.68em;line-height:0}
+.annotated{position:relative}
+aside,figcaption,footer{font-size:12.5px;line-height:1.42;color:var(--soft)}
+aside{position:absolute;left:110%;width:37%;top:3px}
+aside span,figcaption span,h2 span{margin-right:.5em}
+figure{margin:24px 0 0;break-inside:avoid}
+svg{display:block;width:100%;font:15px Charter,Georgia,serif;fill:currentColor;text-anchor:middle}
+.line{fill:none;stroke:currentColor;stroke-width:1.15}
+.note{font-size:13px;font-style:italic;fill:var(--soft)}
+figcaption{margin-top:10px;padding-top:8px;border-top:1px solid var(--rule)}
+h2{font-size:1.45em;font-weight:400;letter-spacing:-.02em;line-height:1.2;margin:26px 0 9px}
+h2 span{font-size:.68em}
+footer{margin-top:32px;border-top:1px solid;border-bottom:none;padding-top:10px}
+@media(max-width:980px){body{max-width:550px}main{width:100%}aside{position:static;width:auto;margin-top:10px}}
+@media(max-width:540px){body{width:93%}header>span{display:none}svg{font-size:18px}.note{font-size:16px}.plate{overflow:auto}svg{min-width:420px}}
+@media print{html{color-scheme:light!important;background:white}body{width:100%;max-width:none}fieldset,body:before{display:none}h2{break-after:avoid}}
+.boundary{fill:none;stroke:var(--soft);stroke-dasharray:5 4}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;border-block:1px solid;margin:1.4em 0}
+th,td{text-align:right;padding:.4em 0}
+th{font-weight:400;font-style:italic}
+th,tbody tr+tr{border-color:var(--rule);border-bottom:1px solid var(--rule)}
+:is(th,td):first-child{text-align:left}

@@ -1,0 +1,10 @@
+<pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="currentColor" stroke-width=".6"/></pattern>
+<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8 2 4Z" fill="var(--ink)"/></marker>
+<marker id="rust" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8 2 4Z" fill="var(--red)"/></marker>
+<g id="storage" class="line" transform="translate(-15 -110)"><path d="M15 120V167A84 10 0 0 0 183 167V120"/><ellipse cx="99" cy="120" rx="84" ry="10" fill="url(#lines)"/></g>
+<g id="replicas" class="line" transform="translate(-6 -5)"><path d="M14 13V5H124V37H116M10 17V9H120V41H116"/><rect x="6" y="13" width="110" height="32"/></g>
+<rect id="service" class="line" width="150" height="40"/>
+<path id="queue" class="line" d="M0 0H150V40H0ZM12 0V40M138 0V40"/>
+<path id="decision" class="line" d="M60 0L120 32 60 64 0 32Z"/>
+<circle id="event" class="line" cx="12" cy="12" r="11"/>
+<path id="actor" class="line" d="M12 16a7 7 0 1 1 .01 0M12 16V32M0 23H24M2 46L12 32 22 46"/>

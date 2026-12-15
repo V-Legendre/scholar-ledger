@@ -1,0 +1,38 @@
+<title>Deux chemins pour les logs</title>
+<p class="kicker caps">planche 08　·　architecture fictive</p>
+<h1>Deux chemins pour <em>les logs</em></h1>
+<div class="annotated"><p class="lead">Comment retrouver un événement vieux de quinze jours sans garder un mois de logs dans l’index&nbsp;? On archive chaque lot dès sa collecte et on ne réindexe que la période utile à l’enquête.<sup>1</sup></p>
+<aside><span>1.</span>La durée de conservation se compte depuis l’événement. Les sept premiers jours, les données existent donc à deux endroits.</aside></div>
+<figure>
+<div class="plate">
+<svg viewBox="0 0 540 310" role="img" aria-labelledby="titre desc">
+<title id="titre">Collecte, archivage et restauration des logs</title>
+<desc id="desc">Les services envoient les logs au collecteur, qui écrit dans l’index actif et dans l’archive. Sur demande, une tranche de l’archive rejoint un index temporaire. L’outil de recherche consulte les deux index.</desc>
+<g class="line"><use href="#replicas" x="6" y="5"/><use href="#service" x="195" y="9"/>
+<g marker-end="url(#arrow)"><path d="M125 27H193"/><path d="M270 49V78H99V109"/><path d="M270 78H441V109"/></g>
+<use href="#storage" x="15" y="110"/>
+<use href="#storage" x="357" y="110"/>
+<rect x="15" y="241" width="168" height="48"/>
+<g marker-end="url(#arrow)"><path d="M99 177V239"/><path d="M357 265H185"/></g>
+</g>
+<text x="61" y="34">Services</text><text x="270" y="34">Collecteur</text>
+<text x="158" y="19" class="note">logs</text>
+<text x="99" y="69" class="note">indexation</text><text x="441" y="69" class="note">copie brute</text>
+<text x="99" y="149">Index actif</text><text x="99" y="166" class="note">7 jours</text>
+<text x="441" y="149">Archive objet</text><text x="441" y="166" class="note">30 jours</text>
+<text x="99" y="270">Recherche</text>
+<text x="151" y="213" class="note">accès direct</text>
+<text x="270" y="255" class="note">lecture ciblée</text>
+<g class="accent"><rect class="line" x="357" y="241" width="168" height="48"/>
+<path class="line" d="M441 177V239" stroke-dasharray="4 3" marker-end="url(#rust)"/>
+<text x="345" y="207" font-style="italic">restauration</text><text x="345" y="224" font-style="italic">sur demande</text>
+<text x="441" y="262">Index temporaire</text><text x="441" y="280" class="note">24 heures</text></g>
+</svg></div>
+<figcaption><span class="caps">fig. 1</span>Les flèches suivent les données. Le trajet en pointillé ne sert que lorsqu’une enquête remonte au-delà de sept jours.</figcaption>
+</figure>
+<h2><span>I.</span>Retrouver une requête à J − 15</h2>
+<div class="annotated"><p>Une erreur de paiement est signalée deux semaines après les faits. L’équipe connaît le service et l’heure approximative. Elle restaure les lots de 14 h à 15 h dans un index isolé, puis cherche l’identifiant de la requête depuis son outil habituel.<sup>2</sup></p>
+<aside><span>2.</span>Le classement des objets par service, date et heure permet de sélectionner les lots avant de les télécharger.</aside></div>
+<h2><span>II.</span>Que se passe-t-il si l’archive prend du retard ?</h2>
+<p>Le collecteur conserve les lots en attente sur disque et réessaie l’écriture. Avant de purger l’index actif, on vérifie que chaque lot à supprimer possède une copie complète. <em>Un seul lot manque ?</em> La purge de la tranche concernée est suspendue et l’astreinte est alertée.</p>
+<footer><span>Merlin · Étude fictive d’observabilité</span><i>f° 08</i></footer>
