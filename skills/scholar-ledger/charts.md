@@ -1,6 +1,25 @@
 # Lire et vérifier des chiffres
 
-Une question, une représentation principale. Une phrase suffit pour un résultat isolé. Choisir un tableau pour retrouver des valeurs précises, un graphique pour voir une rupture, un seuil, une dispersion ou une concentration. Ne garder un complément que s’il permet une autre vérification. Dans `examples/quantitative.html`, le calcul donne le seuil de rentabilité. Les deux profils montrent ce que le total trimestriel masque : en février, B peut coûter plus cher que A.
+Une phrase suffit pour un résultat isolé. Le graphique révèle une relation, le tableau permet de vérifier les valeurs et le texte en explique la portée. Garder les trois si chacun remplit son rôle. Supprimer la répétition d’une fonction, pas la réutilisation des mêmes données. Dans `examples/quantitative.html`, le calcul donne le seuil de rentabilité. Les deux profils montrent ce que le total trimestriel masque : en février, B peut coûter plus cher que A.
+
+## Contrôle à la source
+
+- **Identifier la mesure.** Confronter la question, la requête réellement exécutée si disponible et le champ effectivement lu dans la réponse ou l’export daté. Vérifier définition, unité, période et filtres. En cas d’écart, retrouver la bonne extraction ou renommer la mesure et revoir la conclusion si elle répond encore à la question.
+- **Établir la couverture.** Distinguer zéro explicite, résidu non nul et donnée absente. Pour convertir une absence en zéro, établir à la fois que le poste est couvert (filtres, pages, période) et que la source garantit cette convention. Sinon, indiquer « non disponible » et borner les totaux et variations qui en dépendent.
+- **Recalculer.** Pour chaque résultat décisif, repartir des valeurs brutes avec un outil de calcul si disponible. Contrôler les séries en bloc. Vérifier la formule par une autre voie quand c’est possible (total de contrôle, opération inverse, autre agrégation). Garder dans le brief le repère source, les entrées et l’opération nécessaires pour reproduire le résultat. Si un écart reste inexpliqué, suspendre la conclusion qui en dépend.
+
+## Déclencheurs graphiques avant rédaction
+
+Parcourir les conclusions du brief. Pour chaque phénomène central, essayer en priorité la représentation correspondante. La retenir si elle épargne au lecteur un calcul ou révèle une relation difficile à repérer. Un tableau déjà prévu ne dispense pas de cet examen.
+
+| Phénomène | Représentation à essayer | Vérification |
+| --- | --- | --- |
+| Plusieurs contributions expliquent un écart | Waterfall | Les étapes relient les deux totaux sans double compte. |
+| Effets volume et prix | Décomposition graphique, en isolant le solde | Préciser le prix de référence et le volume auquel s’applique l’écart de prix. |
+| Hausses et baisses se compensent | Barres divergentes | Zéro commun et contributions signées dans la même unité. |
+| La composition change entre périodes | Barres empilées | Catégories stables, sans chevauchement. Distinguer parts et montants. |
+| Deux grandeurs évoluent différemment | Courbes en indice base 100 | Même période de référence, valeurs initiales positives indiquées, lacunes visibles. |
+| Rupture ou dérive à dater | Série temporelle dédiée | Dates et unités lisibles ; annoter l’événement sans présumer de causalité. |
 
 ## Vérifier ce que le lecteur doit calculer de tête
 
@@ -18,13 +37,13 @@ Nommer les postes dont l’omission changerait l’explication ou la décision. 
 
 Regrouper les autres postes connus sous « Autres ». Fixer la sélection sur toute la comparaison, puis sommer les mêmes catégories à chaque date. Avant arrondi, vérifier que les lignes nommées et « Autres » retrouvent chaque total et que leurs variations retrouvent l’écart global. Isoler tout écart inexpliqué au lieu de l’absorber dans « Autres ». Pour un taux, agréger séparément numérateurs et dénominateurs avant de recalculer le rapport.
 
-Distinguer le zéro observé, le montant résiduel non nul et la donnée absente (« non disponible »). Si la couverture est incomplète, qualifier le total et les variations concernés. Ne déduire une activité nulle de l’absence de ligne que si la source le garantit.
-
 ## Choisir la précision utile
 
 Calculer sur les valeurs brutes et arrondir à l’affichage, sauf règle de facturation documentée. Garder la même unité et la même précision pour les valeurs comparées. Pour un budget de plusieurs milliers d’euros, préférer 12,4 k€ à 12 398,27 € si les centimes ne changent rien. Pour un coût par appel très faible, changer de dénominateur : 0,000004 € par appel se lit 4 € par million d’appels.
 
 Vérifier sur les valeurs non arrondies le signe, le classement et le franchissement des seuils. Si l’affichage efface une différence décisive ou transforme un résidu en zéro, affiner toute la comparaison, changer d’unité ou indiquer une borne telle que « < 0,01 € » pour un montant positif. Ne pas suggérer une précision supérieure à celle de la mesure.
+
+Appliquer la même précision à une mesure dans le texte, les tableaux, les libellés SVG, les légendes et les descriptions accessibles. Pour une cascade budgétaire, calculer les positions et les écarts avant arrondi. Si les montants affichés ne s’additionnent plus exactement, le préciser en légende plutôt que réintroduire les centimes ou ajuster arbitrairement un poste. Conserver les décimales utiles des prix unitaires.
 
 ## Choisir selon la question
 
@@ -58,7 +77,8 @@ Dans `.plot`, omettre le `viewBox` : les abscisses en pourcentage suivent la l
 
 ## Conventions du Cahier de recherche
 
-- **Unités.** En français, virgule décimale, espace fine insécable entre milliers (U+202F), insécable avant le symbole (U+00A0) : 4 218 €, 797,68 $, 49,4 %, 125 ms. Préciser quel dollar dès la première occurrence. Répéter la devise sur **chaque montant**, même zéro, borne, cellule, graduation, variation et annotation. Un en-tête « en euros » ne suffit pas. Pour une autre unité, la répéter par défaut. Si une matrice dense devient illisible, mutualiser seulement une unité identique dans un intitulé toujours visible et expliquer ce choix. Ne pas supprimer l’unité d’une valeur reprise isolément.
+- **Unités.** En français, virgule décimale, espace fine insécable entre milliers (U+202F), insécable avant l’unité (U+00A0). Préciser quel dollar dès la première occurrence. Répéter la devise sur **chaque montant**, même zéro, borne, cellule, graduation, variation et annotation. Dans les cellules, écrire aussi les mesures, les effectifs et les dénominateurs : `125 ms`, `6 682 vCPU-h`, `863 runs`, `27 866 jobs`, `19,1 %`, `7,84 $/1 000 jobs`. Éviter les intitulés redondants : « Spot » suffit si les cellules indiquent les vCPU-h. Ne pas suffixer les dates, identifiants, indices sans dimension et marqueurs d’absence.
+- **Exception de mise en page.** Construire d’abord avec les unités. En cas de chevauchement, de texte rogné ou de débordement constaté, raccourcir les libellés ou scinder le tableau, puis vérifier à nouveau. Si le défaut persiste, mutualiser seulement l’unité commune ou le dénominateur concerné dans un en-tête toujours visible. Garder la devise dans chaque cellule. Consigner dans le contrôle interne la largeur, le défaut et la solution retenue. La densité supposée ne suffit pas.
 - **Tableau.** Utiliser `<table class="quant">`, un `caption`, des `th scope="col"` et `th scope="row"`. Garder les noms à gauche et une précision constante par colonne. Utiliser `class="num"` pour aligner une première colonne numérique à droite ou garder une valeur compacte dans le texte. Scinder une table trop large avant de recourir à `<div class="scroll" role="region" aria-label="Factures mensuelles" tabindex="0">` autour de la table.
 - **Palette Scholar Ledger.** Dans l’ordre des catégories : `.series` (bleu), `.series-2` (vert), `.series-3` (ocre), `.series-4` (violet). Conserver la correspondance après tri et entre figures. Au-delà, grouper ou séparer les panneaux. Aucune couleur hexadécimale dans les notes. Réserver `.reference` aux axes et au comparateur, `.annotation` au point décisif.
 - **Tracé.** Appliquer `.trace` aux courbes, `.guide` aux repères et `fill="currentColor"` aux surfaces. Sur `text`, combiner `.direct` et `.start` ou `.end` pour ancrer un nom près du trait. Relier une annotation courte à la valeur concernée, sans masquer le tracé. Doubler la couleur par un nom, un signe, une forme ou des tirets. Identifier explicitement une projection, même si son trait est discontinu.
@@ -74,11 +94,13 @@ Exemple de cellule : 60 € sur une échelle de 0 € à 100 € annoncée da
 
 ## Relire avant livraison
 
-1. **Source et périmètre.** Retrouver la requête, la version du tarif ou l’export daté. Contrôler période, fuseau, couverture, exclusions, doublons, dénominateur, taxes et remises. Isoler les périodes partielles.
-2. **Calcul.** Refaire un cas depuis les valeurs brutes. Vérifier sens, date et source du taux de change, Go contre Gio, durée et unités composées. Distinguer variation relative et points de pourcentage. Arrondir à la fin, sauf règle de facturation documentée ; expliquer les écarts de somme.
+1. **Source et périmètre.** Retrouver la requête, la version du tarif ou l’export daté. Contrôler période, fuseau, couverture, exclusions, doublons, dénominateur, taxes et remises. Isoler les périodes partielles. Si le numérateur couvre davantage de ressources que le dénominateur, nommer les deux populations au point de lecture. Vérifier aussi les titres et les légendes.
+2. **Calcul.** Rapprocher les valeurs publiées des résultats du contrôle à la source. Vérifier sens, date et source du taux de change, Go contre Gio, durée et unités composées. Distinguer variation relative et points de pourcentage. Arrondir à la fin, sauf règle de facturation documentée ; expliquer les écarts de somme.
 3. **Statut.** Séparer mesures, calculs dérivés et simulations dès le résumé et dans les figures. Nommer les paramètres inconnus et tester le seuil de bascule. Ne pas extrapoler une économie réalisée depuis un scénario.
 4. **Concordance.** Suivre une valeur extrême et un cas limite du tableau jusqu’au texte et aux coordonnées SVG. Vérifier signes, longueurs, graduations, dates, totaux et légende. Une donnée absente ne vaut pas zéro.
 5. **Lecture.** Après `scholar build`, examiner à taille réelle les sept largeurs du [skill](SKILL.md) en Ivoire et Graphite. Suivre chaque trait jusqu’à son nom : aucun trait ne traverse du texte, aucune annotation ne cache une valeur. Vérifier repli des légendes, unités solidaires, libellés non rognés, navigation clavier et alternative sans couleur. Viser au moins 4,5:1 pour le petit texte et 3:1 pour les marques nécessaires contre leur fond adjacent.
+
+6. **Conformité éditoriale.** Sur le rendu final, examiner toutes les cellules numériques, totaux compris. Pour chaque nombre nu, vérifier l’exception ou rétablir l’unité. Reprendre les déclencheurs du brief : quelle comparaison décisive exige encore de parcourir plusieurs lignes ou de calculer de tête ? La rendre visible. Retirer les lignes qui ne servent ni l’explication ni la vérification, sauf inventaire demandé. Relire le chapeau, les titres et les figures seuls : ils doivent livrer le même verdict et la même limite que la note entière.
 
 Activer explicitement les boutons Ivoire et Graphite. Changer seulement la préférence système ne suffit pas lorsque le bouton Ivoire est sélectionné.
 

@@ -12,6 +12,8 @@ Avant de rédiger, préciser pour soi :
 
 Déclencher une revue indépendante si une erreur aurait des conséquences importantes ou si une incertitude peut changer la réponse. Par exemple, contester une garantie de restauration avant de conseiller une purge. Pour une retouche locale sans incidence sur le sens, relire directement le passage.
 
+**Tester la sensibilité quand elle peut changer le verdict.** Sur une fenêtre courte, chercher si une journée, un groupe ou une hypothèse domine l’écart. Choisir une comparaison symétrique et justifiable (par exemple les mêmes jours de semaine dans les deux périodes). Garder le résultat complet comme référence, puis refaire le calcul avec cette variante. Si l’interprétation change, présenter les deux résultats et borner la conclusion. Ne pas écarter un point parce qu’il dérange, ni inventer un test lorsque les données manquent.
+
 ## Choisir les regards selon le risque
 
 Retenir quelques profils complémentaires dont les objections pourraient modifier l’étude. Adapter chaque mandat au cas précis. Les profils sont des angles de lecture, sans effectif imposé ni rubrique à leur consacrer.
@@ -30,7 +32,12 @@ Retenir quelques profils complémentaires dont les objections pourraient modifie
 
 Si la délégation est autorisée et disponible, lancer les lectures en parallèle, en lecture seule. Donner à chacun la question, son mandat et les seuls éléments nécessaires et autorisés. Masquer secrets, identifiants privés et liens de conversation. Ne rien transmettre hors du cadre de confidentialité permis. Ne pas communiquer les avis des autres ni souffler la réponse attendue. Interdire toute nouvelle délégation, modification ou publication.
 
-Si ces conditions ne sont pas réunies, examiner soi-même les objections pertinentes. Signaler à la livraison qu’il s’agit d’une auto-relecture et préciser les vérifications restées impossibles. Ne pas attribuer d’avis à des pairs fictifs.
+**Pour vérifier un fait décisif, séparer reconstruction et comparaison.** Un seul relecteur peut suffire.
+
+1. Dans un contexte vierge si possible, donner la question neutre, le périmètre demandé et l’accès aux sources brutes autorisées, sans brouillon, résultat ni méthode proposée. Demander ce qu’elles établissent, avec le passage ou les champs lus, le calcul refait et les limites de couverture.
+2. Une fois cette réponse obtenue, la confronter à l’affirmation, aux commandes réellement exécutées, à leurs sorties et à la formule de l’auteur. Localiser le premier écart. Rejouer la même commande teste la reproductibilité, pas le choix des données. Si l’export lui-même est contesté, chercher une autre preuve ou laisser la question ouverte.
+
+Si la délégation est impossible, faire soi-même le contrôle par une autre voie si possible. Pour une seconde lecture requise mais impossible, signaler l’auto-relecture à la livraison et préciser les vérifications manquantes. Ne pas qualifier d’indépendante une lecture qui a hérité du raisonnement initial.
 
 ## Demander un verdict exploitable
 
