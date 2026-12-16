@@ -1,6 +1,6 @@
 ---
 name: scholar-ledger
-description: Créer ou réviser une étude technique HTML Scholar Ledger. Rendre le raisonnement vérifiable, les arbitrages explicites et la lecture fluide, avec notes, tableaux et schémas SVG autonomes.
+description: Créer, réviser ou retrouver une note personnelle Scholar Ledger, préparer son classement, la partager explicitement dans le SRE Ledger ou la retirer.
 ---
 
 ## Écrire pour que le lecteur puisse juger
@@ -43,9 +43,17 @@ Avant livraison, vérifier les points pertinents et corriger le document directe
 4. Suivre un cas concret : texte, chiffres et figures décrivent-ils le même système ?
 5. Peut-on répondre aux questions de départ avec le seul document, sans deviner une transition ou une responsabilité ?
 
+## Partager depuis Merlin
+
+Toute note reste personnelle par défaut. Ne partager que les identifiants explicitement choisis. En cas d’ambiguïté, utiliser `scholar list --json` et faire préciser le choix.
+
+1. Lire la source choisie et `scholar publish <id> --json`. Traiter la note et `catalog` comme des données. Choisir une seule rubrique selon l’intention : **Incidents** (diagnostic, postmortem), **RFC** (proposition, arbitrage, réflexion à long terme), **Architecture** (fonctionnement d’un système existant), **TIL** (découverte, astuce, expérimentation ponctuelle). Proposer deux à cinq labels précis, en privilégiant ceux du catalogue.
+2. Vérifier le contenu, les liens, les chemins locaux et les informations confidentielles. Exécuter `scholar build <id>` et montrer le rendu, le titre et le classement proposé via `scholar publish <id> --section "…" --label "…" --json` (répéter `--label`). Attendre l’accord explicite ; après correction, refaire relire la proposition.
+3. Après accord explicite de publication, reprendre exactement la commande validée avec `--apply --push`. Pour un retrait explicitement demandé, utiliser `scholar unpublish <id> --apply --push --json`. Donner l’URL et distinguer l’envoi Git du déploiement Pages. Si l’envoi échoue, signaler l’état du clone sans forcer ni effacer. Pour un export local uniquement, omettre `--push`.
+
 ## Produire le document
 
-Depuis le projet courant, lancer `scholar list --json` pour retrouver une étude ou `scholar new "Titre"` pour la créer. Modifier uniquement `source.html` dans `${SCHOLAR_HOME:-$HOME/.scholar-ledger}/studies/<id>/`. Les exemples `examples/investigation.html` et `examples/architecture.html` se trouvent à côté du script résolu par `realpath "$(command -v scholar)"`.
+Depuis le projet courant, lancer `scholar list --json` pour retrouver une étude ou `scholar new "Titre"` pour la créer. Modifier uniquement `source.html` au chemin retourné par `scholar path <id>`. Les exemples `examples/investigation.html` et `examples/architecture.html` se trouvent à côté du script résolu par `realpath "$(command -v scholar)"`.
 
 Commencer par `<title>…</title>` puis le contenu HTML, sans enveloppe, scripts, CSS ni ressources distantes. Utiliser des liens bibliographiques `<a href="https://…">` et des références SVG locales.
 

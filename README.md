@@ -24,6 +24,42 @@ scholar open migration-eks
 
 Chaque création réserve un identifiant unique (`migration-eks`, `migration-eks-2`…) dans `${SCHOLAR_HOME:-$HOME/.scholar-ledger}/studies/<id>/`. Pour une autre bibliothèque, exporter `SCHOLAR_HOME` avec un chemin absolu. `study.json` conserve le titre, les dates UTC de création et de dernière génération, la racine Git ou le dossier courant, et si disponibles `T3CODE_THREAD_ID` (à défaut `CODEX_THREAD_ID`) et `T3CODE_ENVIRONMENT_ID`. `build` actualise le titre depuis la source. `open` ouvre le dernier `index.html` généré dans le navigateur par défaut.
 
+`scholar archive <id>` et `scholar trash <id>` changent uniquement l’état de la note personnelle. `scholar restore <id>` la remet dans la liste active. Les fichiers restent récupérables, les publications restent en ligne. `list --json` inclut les trois états (`active` par défaut, `archived`, `trash`).
+
+### Emplacement des notes
+
+`scholar config` affiche les deux chemins actifs. Pour les changer dans le terminal et dans Merlin, créer `~/.scholar-ledger/config.json` sur la machine qui héberge le serveur. Chaque champ est facultatif, avec un chemin absolu :
+
+```json
+{
+  "home": "/Users/moi/Documents/notes-sre",
+  "ledger": "/Users/moi/Documents/Projects/sre-ledger"
+}
+```
+
+Les notes personnelles sont sous `home/studies/`. Ce dossier peut être dans un dépôt Git personnel ; Scholar ne le pousse pas. `ledger` désigne le clone séparé de `ouihelp-tech/sre-ledger`. Les variables `SCHOLAR_HOME` et `SCHOLAR_LEDGER` ont priorité. Aucun fichier n’est déplacé automatiquement. Actualiser la bibliothèque dans Merlin après un changement. `scholar path <id>` affiche le chemin de la source.
+
+### Partager une note depuis Merlin
+
+Les notes restent personnelles, y compris après `build`. Demander à Merlin « Prépare le partage de migration-eks » : il lit la note et le catalogue, propose une rubrique et des labels, puis attend vos corrections ou votre accord. Il utilise son propre modèle. En CLI, choisir soi-même le classement :
+
+```sh
+scholar publish migration-eks --json
+scholar publish migration-eks --section Architecture --label EKS --label AWS --json
+# Après relecture, reprendre le classement validé :
+scholar publish migration-eks --section Architecture --label EKS --label AWS --apply
+scholar list --json
+scholar unpublish migration-eks --apply
+```
+
+Sans `--apply`, les deux commandes affichent un aperçu JSON sans écrire. Avec `--apply`, ajouter `--json` pour obtenir le résultat structuré. Prérequis : `gh` authentifié sur github.com et clone `ouihelp-tech/sre-ledger` sur `main` à côté du checkout Scholar (ou `SCHOLAR_LEDGER` absolu). Chaque opération de partage vérifie via GitHub que Pages est privé et sert `main:/`, puis découvre son URL.
+
+Après validation, utiliser `--apply --push` **à la place de** `--apply` pour committer les seuls fichiers du partage et envoyer le changement sur `main`. Le clone doit être propre et synchronisé. `pushed` indique un envoi Git, `unchanged` une absence de changement. La mise en ligne ou le retrait effectif dépend du déploiement Pages. En cas d’échec après commit, examiner le clone avant de reprendre l’envoi. Un retrait ne purge pas l’historique Git.
+
+Avec `--apply` seul, l’export reste local. Dans `list`, `shared-local` indique la présence dans le catalogue local, avec l’URL cible mémorisée au dernier export ; `personal` indique une note personnelle et `unknown` un catalogue indisponible pour une note déjà exportée.
+
+L’index par rubrique, `ledger.json` (UUID, titre, rubrique, labels), `.nojekyll` et les rendus `<uuid>.html` sont générés à la racine. Relire le contenu et les liens : le CLI retire les commentaires HTML et bloque certains chemins locaux courants, mais ne détecte pas tous les renseignements privés. Répéter `publish` pour actualiser la copie à URL stable. `unpublish` conserve la note personnelle.
+
 ### Source indépendante
 
 ```sh
