@@ -1,8 +1,16 @@
 # Schémas d’architecture
 
-Le dessin reste visuellement secondaire par rapport au texte de 14,5 px. Viser 13–14 px pour les libellés, 12–13 px pour les notes, environ 1 px pour les traits. Vérifier la taille **rendue** : taille SVG × largeur affichée / largeur du `viewBox`. Pour un dessin de 380 unités, écrire `<svg width="380" viewBox="0 0 380 205">` sans hauteur fixe : il reste centré et peut rétrécir sans s’agrandir. Ne pas réduire la police mobile pour compenser un agrandissement sur grand écran.
+## Composer avant de dessiner
 
-Avant de dessiner, formuler la question et identifier le passage que la figure rend superflu. Si elle ne facilite aucune déduction, l’omettre. La légende donne l’interprétation et précise si le cas est simulé.
+Choisir une vue principale par question. Si une phrase suffit à expliquer le trajet, omettre le schéma. Sinon, identifier le passage que le dessin remplace. La légende donne l’interprétation et précise si le cas est simulé.
+
+Partir du trajet nominal. Garder les composants, frontières et échanges nécessaires pour comprendre la responsabilité ou le choix étudié. Retirer les cadres décoratifs, les flèches sans rôle et les libellés qui répètent une évidence. Isoler une bifurcation dans un agrandissement seulement si elle répond à une question distincte que la vue d’ensemble laisse ouverte. Réserver la cartographie exhaustive aux demandes explicites.
+
+Mesurer la largeur du conteneur, légende en marge puis sous le dessin. Sur une grille commune aux vues comparées, aligner les centres des composants et réserver des couloirs distincts aux flèches et aux libellés. Placer d’abord le nom le plus long. Si deux colonnes ne tiennent pas, décomposer le parcours en étapes verticales.
+
+Garder l’EB Garamond héritée à taille stable. Un `viewBox` réduit aussi les lettres : vérifier le corps rendu (corps SVG × largeur affichée / largeur du `viewBox` pour une mise à l’échelle en largeur). Pour un module fixe, choisir une largeur native qui tient dans le plus petit conteneur, par exemple `<svg width="280" viewBox="0 0 280 205">`. Pour un tracé extensible, voir [la composition des graphiques](charts.md).
+
+Pour distinguer des catégories, reprendre la palette Scholar Ledger dans l’ordre : `.series` (bleu), `.series-2` (vert), `.series-3` (ocre), `.series-4` (violet). Réserver `.reference` aux axes et au comparateur, `.annotation` au point décisif. Ne jamais coder de couleur hexadécimale dans une note.
 
 - Parcours : montrer où les opérations se séparent et à quelle condition elles se rejoignent. Distinguer une dépendance d’un déclenchement automatique.
 - Ordres concurrents : pour comparer des séquences, écrire les objets dans l’ordre réel sur des lignes alignées. Pour comparer des états à un instant donné, garder les objets à position fixe.
@@ -10,7 +18,7 @@ Avant de dessiner, formuler la question et identifier le passage que la figure r
 - Séquence : identifier l’événement qui change la décision. Sans durées mesurées, montrer l’ordre sans suggérer une échelle temporelle.
 - Incertitude : délimiter l’intervalle entre deux événements observables. Donner un sens explicite aux hachures (`class="hatched"`) et le doubler d’un libellé lisible en monochrome.
 
-Suivre le trajet que le lecteur doit comprendre. Préciser ce que transportent les flèches. Pour comparer deux architectures, conserver les positions des composants communs.
+Pour comparer deux architectures, conserver les positions des composants communs.
 
 ## Grammaire graphique
 
@@ -49,4 +57,4 @@ Tracer les périmètres avec `<rect class="boundary">` aux dimensions utiles. Un
 1. Suivre une requête puis une alternative. Une branche peut-elle être prise pour un deuxième appel ? Vérifier les conditions et le sens des échanges dans les sources.
 2. Comparer les vues : mêmes noms, mêmes formes pour les mêmes rôles. Distinguer une file logique de son stockage et un processus de son code.
 3. Relire le titre, la description accessible et la légende contre le dessin. Signaler les simplifications qui changeraient l’interprétation.
-4. Au format mobile et en monochrome, suivre chaque trait jusqu’à sa pointe. Écarter les libellés des contours et préférer deux vues à une réduction de police.
+4. À taille réelle, aux sept largeurs et dans les deux thèmes du [skill](SKILL.md), suivre chaque trait jusqu’à sa pointe. Vérifier les collisions avec les lettres, contours et branches voisines, notamment au changement de grille entre 799 et 800 px. Vérifier aussi que le trajet reste identifiable en monochrome.

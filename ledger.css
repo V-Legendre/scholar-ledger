@@ -31,7 +31,7 @@ sup{font-size:.68em;line-height:0}
 .annotated{display:flow-root}
 aside,figcaption,footer{font-size:12.5px;line-height:1.45;color:var(--soft)}
 aside{margin:10px 0 4px;overflow-wrap:anywhere}
-aside,figcaption{font-size:13.5px;line-height:1.36;overflow-wrap:anywhere}
+aside,figcaption{font-size:14px;line-height:1.36;overflow-wrap:anywhere}
 .annotated:has(>aside){counter-increment:notes}
 .annotated>aside:not(:has(>span:first-child)):before{content:counter(notes,decimal-leading-zero);color:var(--red);font-style:italic;margin-right:.5em}
 @media(min-width:800px){
@@ -45,10 +45,12 @@ aside,figcaption{font-size:13.5px;line-height:1.36;overflow-wrap:anywhere}
   main>footer{width:calc(100% / .65)}
 }
 aside span,figcaption span,h2 span{margin-right:.5em}
-figure{margin:32px 0;break-inside:avoid}
+figure{margin:1.5em 0;break-inside:avoid}
+figure>table{margin:0}
 .hatched{fill:url(#lines)}
-svg{display:block;margin-inline:auto;font:13.6px "EB Garamond",Georgia,serif;fill:currentColor;text-anchor:middle}
-figure svg{max-width:100%;height:auto}
+svg{display:block;margin-inline:auto;font-size:14px;fill:currentColor;text-anchor:middle}
+figure svg{max-width:100%}
+figure svg[viewBox]{height:auto}
 figure svg:not([width]){width:100%}
 .line{fill:none;stroke:currentColor;stroke-width:.9}
 .note{font-size:13px;font-style:italic;fill:var(--soft)}
@@ -71,3 +73,62 @@ thead th,tbody tr:not(:last-child){border-bottom:1px solid var(--rule)}
 .sequence td{text-align:center;width:17%;font-variant-numeric:tabular-nums}
 .sequence td+td:before{content:"→";float:left;margin-left:-.5em;color:var(--soft)}
 :is(th,td):first-child{text-align:left}
+
+/* Cahier de recherche — séries et repères, Ivoire / Graphite */
+html{
+  --series:light-dark(#5083b5,#8dbce9);
+  --series-2:light-dark(#319682,#72ceba);
+  --series-3:light-dark(#bb7832,#f1b269);
+  --series-4:light-dark(#9979b6,#caa5eb);
+  --reference:var(--soft);
+  --annotation:var(--red)
+}
+table,.num,svg,figcaption{font-variant-numeric:lining-nums tabular-nums}
+/* Réserver les extrémités aux libellés, étirer seulement le domaine des données. */
+.plot{padding-inline:3em 2em}
+.plot>svg.chart{width:100%;overflow:visible;font-size:1em}
+.multiples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));gap:1em 1.5em}
+.multiples>.plot{min-width:0;padding-inline:1.5em}
+svg.spark{display:inline-block;width:5em;height:1.2em;margin:0;vertical-align:middle}
+figure:has(+ .quant,+ .scroll){margin-bottom:1em}
+figure+.quant,figure+.scroll>.quant:first-child{margin-top:0}
+.quant caption{text-align:left;margin-bottom:.6em;color:var(--soft)}
+.quant th{font-style:normal;font-weight:600}
+.quant :is(tfoot,.total),.quant caption,.chart .direct{font-weight:600}
+.quant :is(td,th)+:is(td,th){padding-left:.6em}
+.quant td,.num{white-space:nowrap}
+.quant .num{text-align:right}
+.series{--mark:var(--series)}
+.series-2{--mark:var(--series-2)}
+.series-3{--mark:var(--series-3)}
+.series-4{--mark:var(--series-4)}
+:is(.series,.series-2,.series-3,.series-4){color:var(--mark)}
+/* Les libellés demandent plus de contraste que les surfaces et les traits. */
+:is(text,tspan,th,td,span):is(.series,.series-2,.series-3,.series-4),
+:is(.series,.series-2,.series-3,.series-4) text{color:color-mix(in srgb,var(--mark) 65%,var(--ink));fill:currentColor}
+.stack rect+rect{stroke:var(--paper);stroke-width:1;vector-effect:non-scaling-stroke}
+.chart .reference,.quant .reference{color:var(--reference)}
+.chart .annotation,.quant .annotation{color:var(--annotation);font-weight:600}
+.chart .trace,.quant .trace{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.chart .guide{fill:none;stroke:currentColor;stroke-width:1}
+.chart .start{text-anchor:start}
+.chart .end{text-anchor:end}
+.quant svg{margin:0;max-width:100%;height:auto}
+.quant svg.bar{width:100%;height:1.35em}
+.quant .bar-cell{width:100%}
+.quant:has(.bar-cell) th[scope="row"]{white-space:nowrap;padding-right:.5em}
+.quant:has(.bar-cell) td:last-child{padding-left:.8em;text-align:right}
+.key{display:flex;flex-wrap:wrap;gap:.25em 1em;margin-bottom:.6em}
+.key>span::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.35em;background:var(--mark)}
+.key>span:is(.series,.series-2,.series-3,.series-4){color:var(--ink)}
+.scroll{overflow-x:auto;container-type:inline-size}
+.quant .profile{min-width:5em;text-align:center}
+.quant .profile svg{margin-inline:auto}
+.quant .change{display:block;font-weight:400;white-space:nowrap}
+@container (max-width:26em){
+  .quant :is(td,th)+:is(td,th){padding-left:.32em}
+  .quant th{hyphens:auto}
+  .quant .profile{min-width:4em}
+  .quant .profile svg{width:4em}
+}
+.scroll:focus-visible{outline:2px solid var(--series);outline-offset:2px}

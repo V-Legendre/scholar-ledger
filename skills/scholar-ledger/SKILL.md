@@ -7,7 +7,18 @@ Dans Merlin, lors de la création, conserver le lien du fil dans les métadonné
 
 ## Écrire pour que le lecteur puisse juger
 
-Partir du lecteur : que sait-il déjà, que doit-il pouvoir expliquer ou faire après lecture ? Choisir un cas concret et deux ou trois questions qui permettront de vérifier sa compréhension. Pour un système, présenter le parcours nominal et sa règle centrale avant les exceptions. Répartir la place selon les besoins du lecteur, pas selon la complexité technique.
+**Sélectionner avant de restituer, quel que soit le genre.** Que doit pouvoir comprendre, décider, vérifier ou faire le lecteur ? Examiner aussi les pistes qui pourraient invalider la réponse. Ne retenir de l’enquête que ce qui sert ce lecteur. Exiger de chaque détail, source, exemple ou figure une contribution identifiable. Ne viser l’exhaustivité que sur demande, dans le périmètre demandé.
+
+Adapter le travail à l’enjeu et à l’incertitude. Pour une retouche locale, parcourir mentalement les étapes pertinentes. Pour une étude de fond :
+
+1. **Investiguer.** Suivre un cas concret jusqu’aux sources. Chercher les limites, les données manquantes et un contre-exemple à la règle envisagée.
+2. **Préparer un brief interne.** Résumer la question du lecteur, la réponse provisoire, ses preuves et ce qui pourrait la faire changer. Garder les pistes de travail hors de la note.
+3. **Mener une [revue contradictoire](peer-review.md).** Mettre à l’épreuve le point dont dépend la réponse. Des subagents peuvent apporter un regard indépendant si c’est utile, s’ils sont disponibles et si les règles de l’hôte et les consignes de l’utilisateur le permettent. Sinon, examiner soi-même l’objection la plus solide.
+4. **Arbitrer.** Revenir aux sources pour trancher les objections. Si elles ne permettent pas de conclure, borner la réponse et indiquer ce qui manque.
+5. **Rédiger** à partir de cet arbitrage. Pour un système, présenter la règle et le parcours nominal avant les exceptions.
+6. **Relire dans les deux sens.** Retirer ce dont l’absence ne change ni la compréhension, ni la vérification, ni l’action. Puis relire seulement le chapeau, les titres et les figures : quelle conclusion en tire-t-on ? Si elle diffère de la lecture complète, remonter la réserve ou rendre visible la comparaison manquante.
+7. **Construire** le rendu avec `scholar build <id>`.
+8. **Contrôler** le fond et le rendu selon les indications ci-dessous. Après correction, reconstruire et revérifier les points concernés.
 
 **L’arrivée avant le chemin.** Dès le premier paragraphe, donner la vue d’ensemble : résultat, décision ou fonctionnement cible, conséquence pour le lecteur et limite décisive. Le lecteur qui s’arrête là doit avoir compris l’essentiel. Dérouler ensuite le mécanisme, les preuves et les détails utiles. Appliquer le même ordre dans chaque section. Si la question reste ouverte, dire ce qu’on sait et quelle observation permettrait de trancher. Ne pas forcer une recommandation.
 
@@ -35,7 +46,7 @@ Ne jamais ajouter de faits pour améliorer une phrase. Si la donnée manque, le 
 
 Écrire pour un collègue qui n’a pas lu le thread. Donner aux sections des titres informatifs. Employer des phrases complètes pour relier cause, conséquence et réserve. Réserver les listes aux éléments réellement indépendants ou aux étapes d’une procédure.
 
-Si une phrase pourrait figurer telle quelle dans dix autres études, la préciser ou la retirer. Supprimer les annonces de plan et les conclusions qui répètent l’ouverture.
+Supprimer les généralités, les annonces de plan et les conclusions qui répètent l’ouverture. Si une coupe rend une garantie absolue ou une action ambiguë, rétablir la condition au point où elle s’applique.
 
 Avant livraison, vérifier les points pertinents et corriger le document directement :
 
@@ -61,6 +72,12 @@ Commencer par `<title>…</title>` puis le contenu HTML, sans enveloppe, scripts
 
 Le gabarit « Cahier de recherche » compose le texte en EB Garamond (14,5 px), les titres en italique et les légendes en marge. Placer un éventuel surtitre `<p class="kicker caps">…</p>` avant le `<h1>`, puis le résumé dans `<p class="lead">…</p>`. Pour une note, écrire `<div class="annotated"><p>…</p><aside>…</aside></div>` sans numéro manuel. Garder les notes et les `<figcaption>` courts : ils passent sous le contenu sur petit écran. Ne pas inventer de folio ou de numéro d’étude.
 
-Pour créer ou modifier un schéma SVG, appliquer [la grammaire graphique et sa grille de relecture](figures.md). Pour une architecture, montrer d’abord les frontières et les échanges entre composants. Isoler les décisions de routage dans un agrandissement si elles rendent la vue d’ensemble illisible.
+Pour une étude chiffrée, un tableau de mesures ou un graphique, appliquer [la grammaire quantitative et sa grille de relecture](charts.md). Voir `examples/quantitative.html` près du script. Distinguer mesures, calculs et simulations. N’ajouter une sparkline que si le profil de la série apporte une information utile et reste lisible en miniature. Calculer avant d’arrondir ; afficher la précision justifiée par les sources et nécessaire au jugement. Répéter la devise à chaque montant, même dans les cellules, graduations et annotations (4 218 €, 797,68 $).
 
-Exécuter `scholar build <id>`. Vérifier à 390, 550, 728 et 1 050 px, en couvrant les deux thèmes : coupures du titre, séparation des paragraphes et des légendes, repli des notes, libellés et flèches. Fournir le chemin du rendu au lecteur. Pour l’ouvrir à sa demande : `scholar open <id>`.
+Pour créer ou modifier un schéma de fonctionnement SVG, appliquer [la grammaire graphique et sa grille de relecture](figures.md). Pour une architecture, montrer d’abord les frontières et les échanges entre composants. Isoler les décisions de routage dans un agrandissement si elles rendent la vue d’ensemble illisible.
+
+**Composer avant de dessiner.** Nommer la comparaison, choisir le format le plus simple, puis réserver sur la grille la place des libellés et de la légende. Dimensionner le dessin selon la largeur réelle du conteneur. Garder l’EB Garamond héritée à taille stable ; recomposer les panneaux quand la place manque.
+
+La palette est commune à Scholar Ledger. Attribuer aux catégories, dans l’ordre, `.series` (bleu), `.series-2` (vert), `.series-3` (ocre), `.series-4` (violet). Garder la même attribution dans toute la note. Réserver `.reference` aux axes et au comparateur, `.annotation` au point décisif. Aucune couleur hexadécimale dans les notes.
+
+Après `scholar build <id>`, examiner le rendu à taille réelle (zoom 100 %, police chargée) à 320, 390, 550, 728, 799, 800 et 1 050 px, en Ivoire et Graphite. Vérifier les coupures du titre, la séparation des paragraphes, le repli des notes et légendes et les collisions entre traits, pointes et texte. Fournir le chemin du rendu au lecteur. Pour l’ouvrir à sa demande : `scholar open <id>`.

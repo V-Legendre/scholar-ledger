@@ -26,10 +26,10 @@ const fontRoot = new URL(".", import.meta.resolve("@fontsource/eb-garamond"));
 
 async function garamond() {
   const license = await readFile(new URL("LICENSE", fontRoot), "utf8");
-  const faces = await Promise.all(["normal", "italic"].map(async style => {
-    const file = new URL(`files/eb-garamond-latin-400-${style}.woff2`, fontRoot);
+  const faces = await Promise.all([[400, "normal"], [400, "italic"], [600, "normal"]].map(async ([weight, style]) => {
+    const file = new URL(`files/eb-garamond-latin-${weight}-${style}.woff2`, fontRoot);
     const data = await readFile(file, "base64");
-    return `@font-face{font-family:"EB Garamond";font-style:${style};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
+    return `@font-face{font-family:"EB Garamond";font-weight:${weight};font-style:${style};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
   }));
   return `/* ${license} */\n${faces.join("\n")}`;
 }
@@ -47,6 +47,7 @@ function validate(node) {
   if (!node.tagName) return;
   if (!tags.has(node.tagName)) throw new Error(`Balise interdite : ${node.tagName}`);
   for (const { name, value, prefix } of node.attrs) {
+    if (!prefix && node.tagName === "div" && name === "tabindex" && value === "0") continue;
     if (!prefix && (attributes.has(name) || /^aria-[a-z-]+$/.test(name))) continue;
     const local = /^#[\w.:-]+$/.test(value);
     if (name === "href" && !prefix) {

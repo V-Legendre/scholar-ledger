@@ -1,0 +1,45 @@
+<title>Quand changer de tarif de stockage ?</title>
+<p class="kicker caps">Stockage · simulation fictive</p>
+<h1>Quand changer de tarif de stockage ?</h1>
+<p class="lead">Pour 2 000 Go stockés en continu, B coûte moins cher que A si les restaurations restent en moyenne sous 400 Go par mois. Sans historique des volumes facturables, on ne peut pas promettre d’économie.</p>
+
+<p>A facture 0,03 €/Go par mois, restauration comprise, soit 60 € par mois. Chez B, le stockage coûte 20 €/To par mois, soit 40 € pour 2 To décimaux. Chaque gigaoctet restauré coûte 0,05 € de plus. Sans autres frais, l’avantage de B disparaît à 20 € ÷ 0,05 €/Go = 400 Go.</p>
+
+<h2>Un même total peut cacher un mois plus cher</h2>
+<p>Avec 1 200 Go restaurés de janvier à mars, les deux offres coûtent 180 € sur le trimestre. Si le budget se décide mois par mois, A garantit une facture fixe tandis que B peut la dépasser en février.</p>
+<figure>
+  <div class="multiples">
+    <div class="plot">
+      <svg class="chart" height="160" role="img" aria-labelledby="peak-title" aria-describedby="peak-desc">
+        <title id="peak-title">Factures de B avec un pic en février</title>
+        <desc id="peak-desc">De janvier à mars, B coûte 40 €, 80 € puis 60 €. Le surcoût de février compense l’économie de janvier.</desc>
+        <text class="series direct" x="50%" y="16">B · Pic en février</text>
+        <line class="reference guide" y1="132" y2="132" x2="100%"/>
+        <g class="series" fill="currentColor">
+          <rect x="7%" width="20%" y="92" height="40"/>
+          <rect x="40%" width="20%" y="52" height="80"/>
+          <rect x="73%" width="20%" y="72" height="60"/>
+        </g>
+        <text x="17%" y="85">40 €</text><text x="50%" y="45">80 €</text><text x="83%" y="65">60 €</text>
+        <text x="17%" y="151">Janv.</text><text x="50%" y="151">Fév.</text><text x="83%" y="151">Mars</text>
+      </svg>
+    </div>
+    <div class="plot">
+      <svg class="chart" height="160" role="img" aria-labelledby="flat-title" aria-describedby="flat-desc">
+        <title id="flat-title">Factures de B à volume constant</title>
+        <desc id="flat-desc">B coûte 60 € chaque mois de janvier à mars, comme A.</desc>
+        <text class="series direct" x="50%" y="16">B · Volume constant</text>
+        <line class="reference guide" y1="132" y2="132" x2="100%"/>
+        <g class="series" fill="currentColor">
+          <rect x="7%" width="20%" y="72" height="60"/>
+          <rect x="40%" width="20%" y="72" height="60"/>
+          <rect x="73%" width="20%" y="72" height="60"/>
+        </g>
+        <text x="17%" y="65">60 €</text><text x="50%" y="65">60 €</text><text x="83%" y="65">60 €</text>
+        <text x="17%" y="151">Janv.</text><text x="50%" y="151">Fév.</text><text x="83%" y="151">Mars</text>
+      </svg>
+    </div>
+  </div>
+  <figcaption>Factures simulées de B, à partir de 0 €. Volumes restaurés : 0 Go, 800 Go puis 400 Go avec le pic ; 400 Go chaque mois à volume constant.</figcaption>
+</figure>
+<p>Pour comparer les offres sur votre historique, comptez chaque restauration facturée, même si elle porte sur le même fichier. Si le stock varie, recalculez les deux factures mois par mois avant de les additionner.</p>

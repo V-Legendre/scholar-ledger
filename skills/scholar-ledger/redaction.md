@@ -2,6 +2,17 @@
 
 Exemples fictifs. Ne pas reprendre les chiffres comme données réelles.
 
+## Sélectionner avant de rédiger
+
+Partir de la question, même pour une note courte. Dans le brief interne, relier chaque réponse provisoire à sa preuve et à l’objection qui la fragilise. Après la [revue contradictoire](peer-review.md), décider ce que les sources permettent d’affirmer. La note donne le résultat de cet arbitrage. Garder une piste écartée si elle explique pourquoi une alternative séduisante échoue ou évite au lecteur une fausse manœuvre.
+
+**Exemple : peut-on purger l’index ?**
+
+- **Avant.** « Nous avons lu la configuration, comparé les logs des deux écritures, retracé les retries, puis vérifié le tableau de bord. Toutes les recherches aboutissent. »
+- **Après.** « Suspendez la purge : le lot de lundi est encore dans l’index, mais son archivage n’est pas confirmé. Les recherches consultent l’index seul. Elles peuvent donc réussir même si la purge va supprimer la dernière copie. »
+
+La seconde version suppose que l’enquête a établi le chemin de lecture et identifié le lot. Sans confirmation, écrire « archivage non confirmé », pas « copie perdue ». Pour reproduire le diagnostic, le lecteur peut avoir besoin de la requête qui retrouve le lot. Pour décider de suspendre la purge, il a surtout besoin de comprendre pourquoi le voyant vert ne suffit pas.
+
 ## Choisir une entrée selon la question
 
 **Décision.** Partir du critère qui départage les options. Montrer ensuite la meilleure alternative et la condition qui ferait changer d’avis.
@@ -21,6 +32,19 @@ Exemples fictifs. Ne pas reprendre les chiffres comme données réelles.
 > La cible impose l’ordre de fusion pour les déploiements. Si B échoue, C reste bloqué même si C corrige B. Pour vérifier cette règle en préproduction, provoquer l’échec de B alors que l’image de C est prête, puis vérifier dans le journal qu’aucune tentative pour C ne démarre.
 
 **Procédure pour le même cas.** « Si C attend, recherchez le dernier succès enregistré. Si B a démarré sans succès enregistré, vérifiez l’état de la release et des hooks. Tant que l’issue reste inconnue, ne relancez pas Helm. »
+
+**Retour d’expérience ou TIL.** Isoler ce que le lecteur pourra réutiliser et le cas où l’astuce échoue. « Pour retrouver l’image déployée après un squash, cherchez le SHA du squash. Dans ce pipeline, le SHA temporaire de la merge queue ne désigne que l’image de test. »
+
+## Relire par soustraction
+
+Masquer successivement une section, une figure, une colonne, une note de marge ou une phrase. Quelle déduction devient impossible ? Quel geste devient risqué ? Quelle affirmation perd sa preuve ? Si rien ne manque, supprimer. Si plusieurs éléments jouent le même rôle, garder le plus clair. Ne pas déplacer les restes en annexe par défaut. Si le lecteur demande un inventaire exhaustif, le fournir dans le périmètre convenu et en dégager le résultat dès l’ouverture.
+
+- **Couper une répétition.** Après un tableau des coûts mensuels : « Le transfert coûte 372 € et la copie 400 € » → « La copie coûte 28 € de plus par mois. »
+- **Conserver une limite.** « Les 240 lots du test sont arrivés » ne justifie pas « Aucun lot ne se perd ». Si la question porte sur la reprise, conserver aussi « Le test n’a pas saturé le disque. »
+- **Choisir la précision.** Pour un budget fondé sur un volume approximatif, « environ 400 € par mois » plutôt que « 400,00 € par mois ». Pour rapprocher deux factures, conserver les centimes. Calculer sur les valeurs sources et vérifier que l’arrondi ne masque pas un écart décisif.
+- **Éprouver une sparkline.** Deux files terminent la journée avec le même retard. Si l’une vient de résorber un pic et que l’autre se dégrade, des sparklines à échelle commune peuvent montrer la différence. Si seule la valeur finale commande l’action, garder le chiffre. Si l’heure du pic décide du diagnostic, donner l’heure dans le texte ou sur une courbe graduée.
+
+Relire ensuite le document d’un seul tenant en suivant le cas de départ. Rétablir les liens de cause à effet, les responsabilités et les conditions d’arrêt que les coupes auraient fait disparaître.
 
 ## Faire entendre le raisonnement d’un pair
 
