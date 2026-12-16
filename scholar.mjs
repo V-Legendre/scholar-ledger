@@ -156,7 +156,17 @@ function project() {
 
 const json = value => JSON.stringify(value, null, 2) + "\n";
 
-async function create(title) {
+function origin(link) {
+  const match = /^t3-thread:\/\/v2\/([^/?#]+)\/([^/?#]+)$/.exec(link);
+  if (!match) throw new Error("Lien de fil T3 invalide.");
+  const [environmentId, threadId] = match.slice(1).map(decodeURIComponent);
+  if ([environmentId, threadId].some(id => !id.trim() || /[\x00-\x1f]/.test(id))) {
+    throw new Error("Identifiant de fil T3 invalide.");
+  }
+  return { environmentId, threadId };
+}
+
+async function create(title, source) {
   if (!title || /[\x00-\x1f]/.test(title)) throw new Error("Titre invalide.");
   const slug = title.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "")
     .replace(/[^a-z0-9]+/g, "-").slice(0, 80).replace(/^-|-$/g, "") || "etude";
@@ -167,8 +177,7 @@ async function create(title) {
     catch (error) { if (error.code === "EEXIST") continue; throw error; }
     const createdAt = new Date().toISOString();
     const data = { id, title, createdAt, updatedAt: createdAt, project: project(),
-      threadId: env.T3CODE_THREAD_ID || env.CODEX_THREAD_ID,
-      environmentId: env.T3CODE_ENVIRONMENT_ID };
+      ...source };
     const doc = `<title>${escape(title)}</title>\n<h1>${escape(title)}</h1>\n`;
     await writeFile(files.source, doc, { flag: "wx" });
     await save(files.index, (await render(doc)).html);
@@ -305,6 +314,16 @@ async function share(command, id, args) {
 }
 
 async function main([command, arg, destination, ...extra]) {
+  if (command === "shared" && arg === "--json" && !destination) {
+    await regular(catalog);
+    return process.stdout.write(json(await entries()));
+  }
+  if (command === "link" && arg && destination && !extra.length) {
+    if (!(await stat(library))?.isDirectory()) throw new Error("Bibliothèque non sûre.");
+    const files = await load(arg);
+    await save(files.meta, json({ ...files.data, ...origin(destination) }));
+    return;
+  }
   if (command === "config" && !arg) return console.log(json({ home: homePath, ledger: root }).trim());
   if (command === "path" && arg && !destination) return console.log((await load(arg)).source);
   if (command === "init-ledger" && !arg) {
@@ -328,13 +347,16 @@ async function main([command, arg, destination, ...extra]) {
     return console.log(output);
   }
   const states = { archive: "archived", trash: "trash", restore: "active" };
-  if (destination !== undefined || !(["new", "list", "build", "open"].includes(command) || Object.hasOwn(states, command))
+  if ((destination !== undefined && (command !== "new" || extra.length)) || !(["new", "list", "build", "open"].includes(command) || Object.hasOwn(states, command))
       || (command === "list" ? arg !== undefined && arg !== "--json" : !arg)) {
     throw new Error('Usage : scholar new "Titre" | list [--json] | archive|trash|restore <id> | build <id> | build source.html [dossier] | open <id> | publish <id> [--section S --label L… --apply [--push]] [--json] | unpublish <id> [--apply [--push]] [--json]');
   }
   await mkdir(library, { recursive: true, mode: 0o700 });
   if (!(await stat(library)).isDirectory()) throw new Error("Bibliothèque non sûre.");
-  if (command === "new") return create(arg.trim());
+  if (command === "new") return create(arg.trim(), destination ? origin(destination) : {
+    threadId: env.T3CODE_THREAD_ID || env.CODEX_THREAD_ID,
+    environmentId: env.T3CODE_ENVIRONMENT_ID,
+  });
   if (command === "list") {
     const studies = [];
     for (const entry of await readdir(library, { withFileTypes: true })) {

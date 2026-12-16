@@ -3,6 +3,8 @@ name: scholar-ledger
 description: Créer, réviser ou retrouver une note personnelle Scholar Ledger, préparer son classement, la partager explicitement dans le SRE Ledger ou la retirer.
 ---
 
+Dans Merlin, lors de la création, conserver le lien du fil dans les métadonnées personnelles. Utiliser `T3CODE_THREAD_ID` et `T3CODE_ENVIRONMENT_ID` si présents. Sinon, avec les outils T3, obtenir le fil appelant (`parentThreadId` d’`orchestrator_capabilities`, sans répéter cet appel s’il a déjà été fait), puis le lien canonique de `t3_thread_read`. Passer seulement son URL `t3-thread://v2/…` entre guillemets comme second argument de `scholar new "Titre"`. Si l’origine est inconnue, créer sans lien. Ne jamais confondre session du provider et fil Merlin. Pour rattacher une note existante sur demande, utiliser `scholar link <id> "<URL>"`. Ne pas recopier ces liens privés dans le rendu.
+
 ## Écrire pour que le lecteur puisse juger
 
 Partir du lecteur : que sait-il déjà, que doit-il pouvoir expliquer ou faire après lecture ? Choisir un cas concret et deux ou trois questions qui permettront de vérifier sa compréhension. Pour un système, présenter le parcours nominal et sa règle centrale avant les exceptions. Répartir la place selon les besoins du lecteur, pas selon la complexité technique.

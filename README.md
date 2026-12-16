@@ -26,6 +26,8 @@ Chaque création réserve un identifiant unique (`migration-eks`, `migration-eks
 
 `scholar archive <id>` et `scholar trash <id>` changent uniquement l’état de la note personnelle. `scholar restore <id>` la remet dans la liste active. Les fichiers restent récupérables, les publications restent en ligne. `list --json` inclut les trois états (`active` par défaut, `archived`, `trash`).
 
+Depuis Merlin, `scholar new "Titre" "t3-thread://v2/<environnement>/<fil>"` associe la nouvelle note au fil. `scholar link <id> "<lien T3>"` permet d’associer une note existante ou de corriger son origine. Ces métadonnées restent personnelles. `scholar shared --json` lit les publications du clone local sans le synchroniser.
+
 ### Emplacement des notes
 
 `scholar config` affiche les deux chemins actifs. Pour les changer dans le terminal et dans Merlin, créer `~/.scholar-ledger/config.json` sur la machine qui héberge le serveur. Chaque champ est facultatif, avec un chemin absolu :
