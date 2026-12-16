@@ -27,12 +27,14 @@ La simulation utilise les fichiers suivis du checkout sans contacter GitHub. La 
 
 ## Installation depuis une release
 
-Après la première publication, avec Node.js 20+ disponible dans le `PATH` :
+Avec Node.js 20+ disponible dans le `PATH` et mise activé dans le shell :
 
 ```sh
-mise use -g 'github:V-Legendre/scholar-ledger[asset_pattern=scholar-ledger.tar.gz]@latest'
+mise use -g 'github:V-Legendre/scholar-ledger[asset_pattern=scholar-ledger.tar.gz]@0.1.0'
 scholar list --json
 ```
+
+Pour installer la dernière version éligible, remplacer `@0.1.0` par `@latest`. Le réglage `minimum_release_age` de mise peut masquer une release récente pendant 24 h.
 
 Pour rendre le skill accessible aux agents, créer un lien vers la version installée par mise :
 
