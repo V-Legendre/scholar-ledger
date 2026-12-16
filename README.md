@@ -11,6 +11,43 @@ ln -s "$PWD/skills/scholar-ledger" "$HOME/.agents/skills/scholar-ledger"
 
 Garder le checkout en place et `~/.local/bin` dans le `PATH`. Si un nom existe déjà, vérifier sa cible avant installation. Relancer l’agent si nécessaire pour découvrir le skill global.
 
+## Releases GitHub
+
+Depuis la racine du dépôt, avec mise, Node.js 20+, npm, Git, Bash, tar et shasum :
+
+```sh
+mise run build
+mise run publish v0.1.0 --dry-run
+mise run publish v0.1.0
+```
+
+Le build produit `dist/release/scholar-ledger.tar.gz` et `SHA256SUMS`. Il teste le CLI et le rendu d’un exemple après extraction dans un dossier temporaire. L’archive contient les dépendances npm, les ressources, les exemples, le thème et le skill. Node.js reste requis à l’exécution.
+
+La simulation utilise les fichiers suivis du checkout sans contacter GitHub. La publication nécessite `gh` authentifié avec les droits d’écriture sur `V-Legendre/scholar-ledger`, un checkout propre et un commit identique au dernier commit de `main` sur GitHub. Elle reconstruit l’archive depuis ce commit, puis crée le tag et la release avec les deux fichiers. Ne pas créer le tag au préalable.
+
+## Installation depuis une release
+
+Après la première publication, avec Node.js 20+ disponible dans le `PATH` :
+
+```sh
+mise use -g 'github:V-Legendre/scholar-ledger[asset_pattern=scholar-ledger.tar.gz]@latest'
+scholar list --json
+```
+
+Pour rendre le skill accessible aux agents, créer un lien vers la version installée par mise :
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+skill="$HOME/.agents/skills/scholar-ledger"
+if [ ! -e "$skill" ] && [ ! -L "$skill" ]; then
+  root=$(mise where github:V-Legendre/scholar-ledger) && ln -s "$root/skills/scholar-ledger" "$skill"
+fi
+```
+
+Si un lien existe déjà, vérifier sa cible avant de le remplacer. Après une mise à jour, actualiser le lien si le chemin de version a changé. Pour partager des notes, renseigner `SCHOLAR_LEDGER` avec le chemin absolu du clone du site partagé.
+
+## Utilisation
+
 Depuis n’importe quel projet :
 
 ```sh

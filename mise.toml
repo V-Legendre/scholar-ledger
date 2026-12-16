@@ -1,0 +1,11 @@
+[tasks.build]
+description = "Construire et tester l’archive Scholar Ledger"
+run = "bash scripts/release.sh build"
+
+[tasks.publish]
+description = "Publier une release GitHub depuis le commit courant"
+usage = '''
+arg "<tag>" help="Version au format vX.Y.Z"
+flag "--dry-run" help="Préparer et vérifier sans publier"
+'''
+run = 'bash scripts/release.sh publish "$usage_tag" "${usage_dry_run:-false}"'
